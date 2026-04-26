@@ -1,0 +1,42 @@
+# Komo Works
+
+This repository contains the source code for Komo Works
+
+## GitHub Pages
+
+https://komo404.github.io/komo-works/
+
+## Overview
+
+The project is a single-page application built with vanilla JavaScript. It uses client-side routing based on URL paths to navigate between sections without reloading the page.
+
+## Technologies
+
+* HTML5
+* CSS3
+* Vanilla JS
+
+## Features
+
+* Single-page application architecture
+* Client-side routing using URL paths
+* Project and model organization through static assets
+
+## Project structure
+
+```
+komo-works/
+|-- img/
+|   |-- models/
+|   |-- projects/
+|-- 3D-Models/
+|-- index.html
+|-- style.css
+|-- javascript.js
+|-- 404.html
+```
+
+## Notes
+
+This repository starts from a more structured baseline as it consolidates iterations developed previously \
+The focus here is a cleaner and more consistent codebase compared to earlier stages of development (Old commits were a mess)
