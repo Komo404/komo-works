@@ -3,6 +3,11 @@
 // Usa SPA para navegar sem recarregar a página
 //
 
+import translations from './data/translations.json' with { type: 'json' };
+import models from './data/models.json' with { type: 'json' };
+import projects from './data/projects.json' with { type: 'json' };
+import animationsData from './data/animations.json' with { type: 'json' };
+
 const getBasePath = () => {
     const hostname = window.location.hostname;
     
@@ -34,317 +39,38 @@ let currentLanguage = "en";
 const pages = document.querySelectorAll("main > section");
 const main_page = document.getElementById('homepage');
 
-const translations = {
+const projectsData = projects.map(project => ({
+    ...project,
+    images: buildImages(
+        "projects",
+        project.id,
+        project.imagesCount
+    )
+}));
 
-    "en": {
-        models: "MODELS",
-        projects: "PROJECTS",
-        animations: "ANIMATIONS",
-        contact: "CONTACT",
-        featured_projects: "FEATURED PROJECTS",
-        featured_animations: "FEATURED ANIMATIONS",
-        newest_animation: "NEWEST ANIMATION",
-        whoami: "Who Am I",
-        officialsns: "Official SNS",
-        disclaimer: "Game 1 Models Disclaimer All rights to the original characters and intellectual property belong to original rights holders These models are not officially affiliated with  original character properties or original rights holders The models are created for use in Game 1, an independent fan-made game project. This projects are not an official original character properties product.",
-        miscellaneous: "Miscellaneous",
-        games: "Games",
-        gamemodding: "Game Modding",
-        college: "College",
-        video_animations: "VIDEO ANIMATIONS",
-        game1_animations: "GAME 1 ANIMATIONS",
-        model_animations: "MODEL ANIMATIONS",
-        about: "ABOUT",
-        about_me: "I am a Software Engineer who likes Game Development, 3D Modeling and Animation.\n I like developing projects, understanding how things happen and the different ways to create something.",
-        q:"Q: Do you Have A Job Preference?",
-        Q2:"Q: Since When do you program?",
-        Q3:"Q: What Languages do you speak?",
-        A1:"A: Yes. Programming, but I would totally work with 3D!",
-        A2:"A: Made my first program using python when I was 15 years old. But it was very simple, ~200 lines",
-        A3:"A: Portuguese, English, Japanese and Spanish.",
-    },
+const modelsData = models.map(model => ({
+    ...model,
+    images: buildImages(
+        "Models",
+        model.id,
+        model.imagesCount
+    )
+}));
 
-    "pt-br": {
-        models: "MODELOS",
-        projects: "PROJETOS",
-        animations: "ANIMAÇÕES",
-        contact: "CONTATO",
-        featured_projects: "PROJETOS EM DESTAQUE",
-        featured_animations: "ANIMAÇÕES EM DESTAQUE",
-        newest_animation: "ANIMAÇÃO MAIS RECENTE",
-        whoami: "Quem sou eu?",
-        officialsns: "Redes Oficiais",
-        disclaimer: "Aviso Legal sobre modelos Game 1",
-        miscellaneous: "Variados",
-        games: "Jogos",
-        gamemodding: "Modificação de Jogos",
-        college: "Faculdade",
-        video_animations: "VIDEOS DE ANIMAÇÕES",
-        game1_animations: "ANIMAÇÕES GAME 1",
-        model_animations: "ANIMAÇÕES DESTE MODELO",
-        about: "SOBRE MIM",
-        about_me: "Eu sou um Desenvolvedor de Software que gosta de Desenvolvimento de Jogos, Modelagem 3D e Animação.\n Gosto de desenvolver projetos, entender como as coisas acontecem e as diversas formas de se fazer algo.",
-        q:"Q: Você tem uma preferência de trabalho?",
-        Q2:"Q: Desde quando você programa?",
-        Q3:"Q: Quais linguages você fala?",
-        A1:"A: Sim. Programação, mas eu totalmente trabalharia com 3D!",
-        A2:"A: Fiz meu primeiro programa usando python quando eu tinha 15 anos. Mas era bem simples, ~200 linhas.",
-        A3:"Português, Inglês, Japonês e Espanhol.",
-    }
-};
+function buildImages(type, id, imageCount) {
+  return {
+    card: `${BASE_PATH}/${IMAGE_PATH}/images/${type}/${id}/${id}-card.jpg`,
+    gallery: Array.from(
+      { length: imageCount },
+      (_, i) => `${BASE_PATH}/${IMAGE_PATH}/images/${type}/${id}/${id}-${i + 1}.jpg`
+    )
+  };
+}
 
-const projectsData = [
-    {
-        id: "game1",
-        title: "Game 1",
-        category: "game",
-        stats: ["In Development"],
-        techs: [],
-        images:
-        {
-            card: `${IMAGE_PATH}/images/projects/game1/game1-card.jpg`,
-            img1: `${IMAGE_PATH}/images/projects/game1/game1-1.jpg`,
-            img2: `${IMAGE_PATH}/images/projects/game1/game1-2.jpg`,
-            img3: `${IMAGE_PATH}/images/projects/game1/game1-3.jpg`,
-            img4: `${IMAGE_PATH}/images/projects/game1/game1-4.jpg`
-        },
-        desc: "",
-        link: ""
-    },
-    {
-        id: "game2",
-        title: "Game 2",
-        category: "game",
-        stats: ["In Development"],
-        techs: [],
-        images: 
-        {
-            card: `${IMAGE_PATH}/images/Projects/game2/game2-card.png`,
-            img1: `${IMAGE_PATH}/images/projects/game2/game2-1.png`,
-            img2: `${IMAGE_PATH}/images/projects/game2/game2-2.png`,
-            img3: `${IMAGE_PATH}/images/projects/game2/game2-3.png`,
-            img4: `${IMAGE_PATH}/images/projects/game2/game2-4.png`
-        },
-        desc: "",
-        link: ""
-    },
-    {
-        id: "mod1",
-        title: "Mod 1",
-        category: "modding",
-        stats: ["In Development"],
-        techs: [],
-        images:
-        {
-            card: `/images/projects/mod1/mod1-card.png`,
-            img1: `${IMAGE_PATH}/images/projects/mod1/mod1-1.png`,
-            img2: `${IMAGE_PATH}/images/projects/mod1/mod1-2.png`,
-            img3: `${IMAGE_PATH}/images/projects/mod1/mod1-3.png`,
-            img4: `${IMAGE_PATH}/images/projects/mod1/mod1-4.png`
-        },
-        desc: "",
-        link: ""
-    },
-    {
-        id: "project-04",
-        title: "NamaStream",
-        category: "miscellaneous",
-        stats: ["Deployed"],
-        techs: ["Html, CSS, JavaScript, Typescript, WebExtensions API, Youtube API, Twitch API, Cloudflare Workers"],
-        images: 
-        {
-            card: `${IMAGE_PATH}/images/projects/namastream/namastream-card.png`,
-            img1: `${IMAGE_PATH}/images/projects/namastream/namastream-1.png`,
-            img2: `${IMAGE_PATH}/images/projects/namastream/namastream-2.png`,
-            img3: `${IMAGE_PATH}/images/projects/namastream/namastream-3.png`,
-            img4: `${IMAGE_PATH}/images/projects/namastream/namastream-4.png`
-        },
-        desc: "A Firefox new tab extension that replaces your browser's default new tab with a real-time dashboard of live streams and upcoming schedules. Powered by the YouTube and Twitch APIs.",
-        link: "https://github.com/komo404/namastream"
-    },
-    {
-        id: "project-05",
-        title: "Project 5",
-        category: "miscellaneous",
-        stats: ["In Development"],
-        techs: [],
-        images: 
-        {
-            card: `${IMAGE_PATH}/images/projects/project-05/project-05-card.png`,
-            img1: `${IMAGE_PATH}/images/projects/project-05/project-05-1.png`,
-            img2: `${IMAGE_PATH}/images/projects/project-05/project-05-2.png`,
-            img3: `${IMAGE_PATH}/images/projects/project-05/project-05-3.png`,
-            img4: `${IMAGE_PATH}/images/projects/project-05/project-05-4.png`
-        },
-        desc: "",
-        link: ""
-    },
-    {
-        id: "project-06",
-        title: "Project 6",
-        category: "miscellaneous",
-        stats: ["In Development"],
-        techs: [],
-        images: 
-        {
-            card: `${IMAGE_PATH}/images/projects/project-06/project-06-card.png`,
-            img1: `${IMAGE_PATH}/images/projects/project-06/project-06-1.png`,
-            img2: `${IMAGE_PATH}/images/projects/project-06/project-06-2.png`,
-            img3: `${IMAGE_PATH}/images/projects/project-06/project-06-3.png`,
-            img4: `${IMAGE_PATH}/images/projects/project-06/project-06-4.png`
-        },
-        desc: "",
-        link: ""
-    },
-    {
-        id: "project-07",
-        title: "Project 7",
-        category: "miscellaneous",
-        stats: ["In Development"],
-        techs: [],
-        images: 
-        {
-            card: `${IMAGE_PATH}/images/projects/project-07/project-07-card.png`,
-            img1: `${IMAGE_PATH}/images/projects/project-07/project-07-1.png`,
-            img2: `${IMAGE_PATH}/images/projects/project-07/project-07-2.png`,
-            img3: `${IMAGE_PATH}/images/projects/project-07/project-07-3.png`,
-            img4: `${IMAGE_PATH}/images/projects/project-07/project-07-4.png`
-        },
-        desc: "",
-        link: ""
-    },
-    {
-        id: "project-08",
-        title: "Project 8",
-        category: "college",
-        stats: ["Finished"],
-        techs: [],
-        images:
-        {
-            card: `${IMAGE_PATH}/images/projects/project-08/project-08-card.png`,
-            img1: `${IMAGE_PATH}/images/projects/project-08/project-08-1.png`,
-            img2: `${IMAGE_PATH}/images/projects/project-08/project-08-2.png`,
-            img3: `${IMAGE_PATH}/images/projects/project-08/project-08-3.png`,
-            img4: `${IMAGE_PATH}/images/projects/project-08/project-08-4.png`
-        },
-        desc: "",
-        link: ""
-    },
-    {
-        id: "project-09",
-        title: "Project 9",
-        category: "college",
-        stats: ["Finished"],
-        techs: [],
-        images:
-        {
-            card: `${IMAGE_PATH}/images/projects/project-09/project-09-card.png`,
-            img1: `${IMAGE_PATH}/images/projects/project-09/project-09-1.png`,
-            img2: `${IMAGE_PATH}/images/projects/project-09/project-09-2.png`,
-            img3: `${IMAGE_PATH}/images/projects/project-09/project-09-3.png`,
-            img4: `${IMAGE_PATH}/images/projects/project-09/project-09-4.png`
-        },
-        desc: "",
-        link: ""
-    },
-    {
-        id: "project-10",
-        title: "Project 10",
-        category: "college",
-        stats: ["Finished"],
-        techs: [],
-        images:
-        {
-            card: `${IMAGE_PATH}/images/projects/project-10/project-10-card.png`,
-            img1: `${IMAGE_PATH}/images/projects/project-10/project-10-1.png`,
-            img2: `${IMAGE_PATH}/images/projects/project-10/project-10-2.png`,
-            img3: `${IMAGE_PATH}/images/projects/project-10/project-10-3.png`,
-            img4: `${IMAGE_PATH}/images/projects/project-10/project-10-4.png`
-        },
-        desc: "",
-        link: ""
-    }
-]
-
-const modelsData =  [
-    {
-        id: "model1",
-        name: "Model 1",
-        category: "Game 1",
-        desc: "",
-        about: "This model was created as a Game 1 3D asset.",
-        model3d: "",
-        sketchfab: "",
-        images: 
-        {
-            posed: `${IMAGE_PATH}/images/models/model2/model2-posed.png`,
-            img1: `${IMAGE_PATH}/images/models/model2/model2-1.png`,
-            img2: `${IMAGE_PATH}/images/models/model2/model2-2.png`,
-            img3: `${IMAGE_PATH}/images/models/model2/model2-3.png`,
-            img4: `${IMAGE_PATH}/images/models/model2/model2-4.png`,
-        }
-    },
-    {
-        id: "model1",
-        name: "Model 1",
-        category: "Game 1",
-        desc: "",
-        about: "This model was created as a Game 1 3D asset.",
-        model3d: "",
-        sketchfab: "",
-        images: 
-        {
-            posed: `${IMAGE_PATH}/images/models/model1/model1-posed.png`,
-            img1: `${IMAGE_PATH}/images/models/model1/model1-1.png`,
-            img2: `${IMAGE_PATH}/images/models/model1/model1-2.png`,
-            img3: `${IMAGE_PATH}/images/models/model1/model1-3.png`,
-            img4: `${IMAGE_PATH}/images/models/model1/model1-4.png`,
-        }
-    },
-    {
-        id: "model3",
-        name: "Model 3",
-        category: "Miscellaneous",
-        desc: "",
-        about: "",
-        model3d: "",
-        sketchfab: "",
-        images: 
-        {
-            posed: "",
-            img1: "",
-            img2: "",
-            img3: "",
-            img4: "",
-        }
-    }
-]
-
-const animationsData = [
-    {
-        id: "animation-01",
-        name: "Gigi x Cc",
-        category: "video",
-        link: ""
-    },
-    {
-        id: "model1",
-        name: "Model 1",
-        category: "ingame",
-        link: ""
-    },
-    {
-        id: "model2",
-        name: "Model 2",
-        category: "ingame",
-        link: ""
-    },
-]
-
-function changeURL(path) 
+function changeURL(path)
 {
-    path = path || ""; // Se path for null ou undefined, atribui string vazia
-    path = path.replace(/^\/+/, ""); // Regex (Se achar / ->(,) remove ela -> "" )
+    path = path || ""; // Faz isso pra evitar que path seja null e não seja string, quebraria tudo
+    path = path.replace(/^\/+/, ""); // Remove barra inicial pro split funcionar
 
     const parts = path.split("/");
 
@@ -354,8 +80,8 @@ function changeURL(path)
         path = parts.join("/"); 
     }
 
-    const pathWithLang = currentLanguage + "/" + path  || "";
-    const newUrl = `${BASE_PATH}/${pathWithLang}`;
+    const fullPath = currentLanguage + "/" + path  || "";
+    const newUrl = `${BASE_PATH}/${fullPath}`;
     
     if (window.location.pathname !== newUrl)
     {
@@ -368,6 +94,7 @@ function changeURL(path)
 function changePage(path) 
 {
     let pageId = "homepage";
+    
     const pathparts = path.split("/"); 
     const base = pathparts[0] || "";
     const id = pathparts[1] || null;
@@ -383,7 +110,7 @@ function changePage(path)
     else if (base ==="animations")
         pageId = "animations";
 
-    pages.forEach(page => // Esconde todas as páginas 
+    pages.forEach(page =>
     {
         page.classList.remove('page-active');
         page.classList.add('page-hidden');
@@ -392,12 +119,12 @@ function changePage(path)
     document.getElementById("project-view").innerHTML = "";
     document.getElementById("model-view").innerHTML = "";
 
-    const target = document.getElementById(pageId);
+    const newPage = document.getElementById(pageId);
 
-    if (target) // Ativa página target
+    if (newPage)
     {
-        target.classList.remove('page-hidden');
-        target.classList.add('page-active');
+        newPage.classList.remove('page-hidden');
+        newPage.classList.add('page-active');
     }
 
     if (base === "projects")
@@ -414,11 +141,15 @@ function changePage(path)
         else
             Load_Models();
     }
+    if (id === "NamaStream")
+    {
+        LoadNamaStreamView()
+    }
 }
 
 function Load_Projects()
 {
-    const projects = // Array 
+    const projects =
     {
         Game: document.querySelector('#projects-games .projects-grid'),
         Modding: document.querySelector('#projects-modding .projects-grid'),
@@ -436,22 +167,22 @@ function Load_Projects()
     function createProjectCard(project) {
         return `
             <a href="projects/${project.id}" class="card-project" data-route>
-                <img src="${project.images.card}" alt="${project.title} Preview">
-                <h3>${project.title} </h3>
+                <img src="${project.images.card}" alt="${project.name} Preview">
+                <h3>${project.name} </h3>
             </a>
         `;
     }
 
-    Object.keys(projects).forEach(category => {  // Object.keys pega as Chaves (game, modding, etc) e foreach percorre elas e filtra 
-        const filteredProjects = projectsData.filter(project => project.category === category.toLowerCase()); // Compara o valor da CHAVE de um array com o nome do outro
+    Object.keys(projects).forEach(type => {  // Object.keys pega as Chaves (game, modding, etc)
+        const filteredProjects = projectsData.filter(project => project.type === type.toLowerCase()); // Compara o valor da CHAVE de um array com o param 
 
         filteredProjects.forEach(project => {
-            projects[category].innerHTML += createProjectCard(project);
+            projects[type].innerHTML += createProjectCard(project);
         });
     });
 }
 
-function Load_Models() // Filtra: Valor de Model.category comparado com nome da Chave Category e chama func
+function Load_Models()
 {
     const models = //Array
     {
@@ -471,7 +202,7 @@ function Load_Models() // Filtra: Valor de Model.category comparado com nome da 
                 <a href="models/${model.id}" data-route> 
                     <div class="img-box">
                         <figure>
-                            <img src="${model.images.posed}" alt="${model.name} Preview">
+                            <img src="${model.images.card}" alt="${model.name} Preview">
                         </figure>
                         <div class="model-name">${model.name}</div>
                     </div>
@@ -480,11 +211,11 @@ function Load_Models() // Filtra: Valor de Model.category comparado com nome da 
         `;
     }
 
-    Object.keys(models).forEach(category =>{ //Faz 2 coisas diferentes: Object.keys retorna array de chaves, foreach filtra cada chave e filteredModels tem algo tipo Games = games
-        const filteredModels = modelsData.filter(model => model.category.toLowerCase() === category.toLowerCase());
+    Object.keys(models).forEach(type => {
+        const filteredModels = modelsData.filter(model => model.type.toLowerCase() === type.toLowerCase());
 
         filteredModels.forEach(model => {
-            models[category].innerHTML += createModelCard(model);
+            models[type].innerHTML += createModelCard(model);
         });
     });
 }
@@ -505,19 +236,21 @@ function Load_Details_Project(id)
         <div id="project-view-container">
             <div id="project-panel">
                 <section id="project-info">
-                    <div>Stats: ${project.stats} </div>
-                    <div id="desc">${project.desc}</div>
-                    <div id="techs">Techs: ${project.techs} </div>
+                    <div>Stats: ${project.status} </div>
+                    <div id="desc"> ${project.desc} </div>
+                    <div id="techs"> Techs: ${project.stack} </div>
                     <a href="${project.link}" id="github"><h1>Github</h1></a>
                 </section>
                 <section id="right-project-info">
-                    <div class="project-title"> ${project.title} </div>
-                    <div id="project-image-display"> <img id="image-display" src="${project.images.card}" alt="${project.title} Preview"> </div>
+                    <div class="project-title"> ${project.name} </div>
+                    <div id="project-image-display"> <img id="image-display" src="${project.images.card}" alt="${project.name} Preview"> </div>
                     <section id="project-images">
-                        <img src="${project.images.card}" onclick="ChangeProjectImage('${project.images.card}')" alt="${project.title} Preview">
-                        <img src="${project.images.img1}" onclick="ChangeProjectImage('${project.images.img1}')" alt="${project.title} Preview">
-                        <img src="${project.images.img2}" onclick="ChangeProjectImage('${project.images.img2}')" alt="${project.title} Preview">
-                        <img src="${project.images.img3}" onclick="ChangeProjectImage('${project.images.img3}')" alt="${project.title} Preview">
+                        <img src="${project.images.card}" onclick="ChangeProjectImage('${project.images.card}')" alt="${project.name} Preview">
+                        <img src="${project.images.gallery[0]}" onclick="ChangeProjectImage('${project.images.gallery[0]}')" alt="${project.name} Preview">
+                        <img src="${project.images.gallery[1]}" onclick="ChangeProjectImage('${project.images.gallery[1]}')" alt="${project.name} Preview">
+                        <img src="${project.images.gallery[2]}" onclick="ChangeProjectImage('${project.images.gallery[2]}')" alt="${project.name} Preview">
+                        <img src="${project.images.gallery[3]}" onclick="ChangeProjectImage('${project.images.gallery[3]}')" alt="${project.name} Preview">
+                        <img src="${project.images.gallery[4]}" onclick="ChangeProjectImage('${project.images.gallery[4]}')" alt="${project.name} Preview">
                     </section>
                 </section>
             </div>
@@ -607,34 +340,33 @@ function Toggle2D()
     document.getElementById("threed-view").style.display = "none";
 }
 
-function ChangeLanguage(targetLanguage)
+function ChangeLanguage(targetLanguage) 
 {
     currentLanguage = targetLanguage;
     
     const fullPath = window.location.pathname;
-    let currentPath = fullPath.replace(BASE_PATH + "/", "");    
+    let currentPath = fullPath.replace(BASE_PATH + "/", "");
 
-    if (currentPath.startsWith("en/") || currentPath.startsWith("pt-br/"))
+    if (currentPath.startsWith("en/") || currentPath.startsWith("pt-br/")) // Evita duplicação de langs no path
     {
         currentPath = currentPath.split("/").slice(1).join("/");
     }
 
-    const newPath = targetLanguage + "/" + currentPath;
+    const currentPathWithLang = targetLanguage + "/" + currentPath;
 
-    changeURL(newPath);
+    changeURL(currentPathWithLang);
     ChangeLanguageHTML();
 }
 
 function ChangeLanguageHTML() 
 {
     const words = document.querySelectorAll("[data-i18n]"); 
-
     words.forEach(word =>
     {
         const value = word.getAttribute("data-i18n");
-        if (translations[currentLanguage] && translations[currentLanguage][value])
+        if (translations[currentLanguage] && translations[currentLanguage][value]) // translations[] porque se usar o "." ele procura "currentLanguage" literalmente como chave 
         {
-            word.textContent = translations[currentLanguage][value]
+            word.textContent = translations[currentLanguage][value];
         }
     });
 }
@@ -655,8 +387,22 @@ window.addEventListener("popstate", () =>
     changeURL(window.location.pathname.replace(BASE_PATH, "")); // Pega o path da URL atual, remove a primeira parte e chama changeURL
 });
 
+window.ChangeLanguage = ChangeLanguage;
+window.ChangeDisplayImage = ChangeDisplayImage;
+window.ChangeProjectImage = ChangeProjectImage;
+window.Toggle3D = Toggle3D;
+window.Toggle2D = Toggle2D;
 
 window.addEventListener("DOMContentLoaded", () => {
-    const currentPath = window.location.pathname.replace(BASE_PATH, "");
-    changeURL(currentPath);
+    const redirectPath = sessionStorage.getItem('redirectPath');
+    
+    if (redirectPath) {
+        sessionStorage.removeItem('redirectPath'); // Limpa pra não ficar em loop
+        const cleanPath = redirectPath.replace(BASE_PATH, "");
+        changeURL(cleanPath);
+    } else {
+        // Navegação normal
+        const currentPath = window.location.pathname.replace(BASE_PATH, "");
+        changeURL(currentPath);
+    }
 });
