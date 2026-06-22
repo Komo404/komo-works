@@ -12,9 +12,9 @@ const agenda = document.querySelector('#agenda .scroll-container');
 const twitch = document.querySelector('#twitch .scroll-container');
 
 const images = [
-    '/komo-works/images/projects/namastream/namastream-1.jpg',
-    '/komo-works/images/projects/namastream/namastream-2.jpg',
-    '/komo-works/images/projects/namastream/namastream-3.jpg'
+    '/komo-works/images/softwares/namastream/namastream-1.jpg',
+    '/komo-works/images/softwares/namastream/namastream-2.jpg',
+    '/komo-works/images/softwares/namastream/namastream-3.jpg'
 ];
 
 let currentImageIndex = 0;
