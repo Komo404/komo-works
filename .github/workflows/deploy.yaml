@@ -1,0 +1,49 @@
+
+name: Build Data
+
+on: [push, workflow_dispatch]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build:
+    name: Build Data 
+    runs-on: ubuntu-latest
+
+    environment: github-pages
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Criar arquivos JSON
+        env:
+          ANIMATIONS_JSON: ${{ vars.ANIMATIONS_JSON }}
+          GAMES_JSON: ${{ vars.GAMES_JSON }}
+          MODELS_JSON: ${{ vars.MODELS_JSON }}
+          MODS_JSON: ${{ vars.MODS_JSON }}
+          SOFTWARES_JSON: ${{ vars.SOFTWARES_JSON }}
+          TRANSLATIONS_JSON: ${{ vars.TRANSLATIONS_JSON }}
+        run: |
+          mkdir -p data
+          printf '%s' "$ANIMATIONS_JSON" > data/animations.json
+          printf '%s' "$GAMES_JSON" > data/games.json
+          printf '%s' "$MODELS_JSON" > data/models.json
+          printf '%s' "$MODS_JSON" > data/mods.json
+          printf '%s' "$SOFTWARES_JSON" > data/softwares.json
+          printf '%s' "$TRANSLATIONS_JSON" > data/translations.json
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Files to Pages
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: '.'
+
+      - name: Deploy Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
