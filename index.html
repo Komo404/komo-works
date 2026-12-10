@@ -4,10 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Komo Works</title>
-  <link rel="icon" href="/komo-works/images/favicon.ico">
-  <link rel="stylesheet" href="/komo-works/style.css">
+  <link rel="icon" href="https://images.migueloliv-dev.workers.dev/komo-works/favicon.ico">
+  <link rel="stylesheet" href="/style.css">
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
-  <script type="module" src="/komo-works/javascript.js" defer></script>
+  <script type="module" src="/image-assets.js"></script>
+  <script type="module" src="/javascript.js" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
@@ -41,7 +42,7 @@
           <video autoplay="" 
             loop=""
             id="bgvid">
-            <source src="/komo-works/hero.mp4"
+            <source src="/hero.mp4"
             type="video/mp4">
           </video>
         </div>
@@ -55,7 +56,7 @@
 
         <article class="featured-project-card">
           <a href="games/game1" data-route>
-            <img src="/komo-works/images/games/game1/game1-card.jpg" alt="Print Tela Game 1">
+            <img data-image="games/game1/game1-card.jpg" alt="Print Tela Game 1">
 
             <div class="featured-project-info">
               <h3>Game 1</h3>
@@ -65,7 +66,7 @@
 
         <article class="featured-project-card">
           <a href="games/game1" data-route>
-            <img src="/komo-works/images/games/game1/game1-card.jpg" alt="Print Tela Game 1">
+            <img data-image="games/game1/game1-card.jpg" alt="Print Tela Game 1">
 
             <div class="featured-project-info">
               <h3>Game 1</h3>
@@ -211,7 +212,7 @@
         <h1 data-i18n="whoami"> Who Am I? </h1>
 
         <div class="about-info"> 
-          <img src="/komo-works/images/profile-pic.png" alt="Profile picture" id="profile-pic">
+          <img data-image="profile-pic.png" alt="Profile picture" id="profile-pic">
           <p data-i18n="about_me"> I am a Software Engineering Student focused on building games, tools and interactive experiences. </p>
         </div>
       </section>

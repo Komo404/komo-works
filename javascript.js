@@ -8,24 +8,11 @@ import games from './data/games.json' with { type: 'json' };
 import mods from './data/mods.json' with { type: 'json' };
 import softwares from './data/softwares.json' with { type: 'json' };
 import models from './data/models.json' with { type: 'json' };
-import animationsData from './data/animations.json' with { type: 'json' };
+import { IMAGES_BASE_URL } from './image-assets.js';
 
 export const languageState = { current: "en" };
 export let currentLanguage = languageState.current;
 
-const getBasePath = () => { // Assim nunca quebra remotamente mesmo que eu troque o nome do repo
-    const hostname = window.location.hostname;
-    
-    if (hostname.includes('github.io')) {
-        const pathname = window.location.pathname;
-        const repoName = pathname.split('/').filter(Boolean)[0]; 
-        return `/${repoName}`;
-    }
-    
-    return "/komo-works";
-};
-
-const BASE_PATH = getBasePath();
 const pages = document.querySelectorAll("main > section");
 
 const gamesData = buildData(games, "games");
@@ -43,7 +30,7 @@ function buildData(data, type)
 
 function buildImages(type, id, imageCount) 
 {
-    const imagePath = `${BASE_PATH}/images/${type}/${id}/${id}`;
+    const imagePath = `${IMAGES_BASE_URL}${type}/${id}/${id}`;
     const card = `${imagePath}-card.jpg`;
   
     const images = [];
@@ -56,7 +43,7 @@ function buildImages(type, id, imageCount)
     return { card, images };
 }
 
-function changeURL(path)
+function changeURL(path, replaceHistory = false)
 {
     path = path || ""; // Evita que path não seja string
     path = path.replace(/^\/+/, ""); // Remove a primeira barra
@@ -70,11 +57,14 @@ function changeURL(path)
     }
 
     const fullPath = currentLanguage + "/" + path  || "";
-    const newUrl = `${BASE_PATH}/${fullPath}`;
+    const newUrl = `/${fullPath}`;
     
     if (window.location.pathname !== newUrl)
     {
-        history.pushState({},"", newUrl);
+        if (replaceHistory)
+            history.replaceState({}, "", newUrl);
+        else
+            history.pushState({}, "", newUrl);
     }
 
     changePage(path);
@@ -254,7 +244,7 @@ function loadModelsGrid()
 function loadCustomView(id)
 {
     const customView = document.getElementById("custom-view");
-    customView.innerHTML = `<iframe id="${id}-iframe" src="${BASE_PATH}/views/${id}/index.html" style="width: 100%; height: 100vh;"></iframe>`;
+    customView.innerHTML = `<iframe id="${id}-iframe" src="/views/${id}/index.html" style="width: 100%; height: 100vh;"></iframe>`;
 }
 
 function loadSoftwareDetails(id)
@@ -386,17 +376,7 @@ function changeLanguageURL(targetLanguage)
         iframe.contentWindow.postMessage({ type: 'LANGUAGE_CHANGED', language: targetLanguage }, '*');
     }
 
-    const fullPath = window.location.pathname;
-    let currentPath = fullPath.replace(BASE_PATH + "/", "");
-
-    if (currentPath.startsWith("en/") || currentPath.startsWith("pt-br/")) // Evita duplicação de langs no path
-    {
-        currentPath = currentPath.split("/").slice(1).join("/");
-    }
-
-    const currentPathWithLang = targetLanguage + "/" + currentPath;
-
-    changeURL(currentPathWithLang);
+    changeURL(window.location.pathname);
     changeLanguageHTML();
 }
 
@@ -413,6 +393,19 @@ function changeLanguageHTML()
     });
 }
 
+function loadRouteFromURL(path)
+{
+    const urlLanguage = path.split("/")[1];
+
+    if (urlLanguage === "en" || urlLanguage === "pt-br") {
+        currentLanguage = urlLanguage;
+        languageState.current = urlLanguage;
+    }
+
+    changeURL(path, true);
+    changeLanguageHTML();
+}
+
 document.addEventListener("click", (click) =>
 {
     const link = click.target.closest("a[data-route]"); // Exemplo de retorno: <a href="softwares/software-01" data-route>Project 01</a>
@@ -426,7 +419,7 @@ document.addEventListener("click", (click) =>
 
 window.addEventListener("popstate", () =>
 {
-    changeURL(window.location.pathname.replace(BASE_PATH, "")); // Pega o path da URL atual, remove a primeira parte e chama changeURL
+    loadRouteFromURL(window.location.pathname);
 });
 
 // Sem isso as funções não funcionam no HTML
@@ -438,17 +431,9 @@ window.toggle2D = toggle2D;
 window.loadCustomView = loadCustomView;
 
 window.addEventListener("DOMContentLoaded", () => {
-    const redirectPath = sessionStorage.getItem('redirectPath');
-    
-    if (redirectPath) {
-        sessionStorage.removeItem('redirectPath'); // Limpa pra poder cliar um novo na próxima vez
-        const fallbackPath = redirectPath.replace(BASE_PATH, "");
-        changeURL(fallbackPath);
-    } else {
-        // Navegação normal
-        const currentPath = window.location.pathname.replace(BASE_PATH, "");
-        changeURL(currentPath);
-    }
+    const path = sessionStorage.getItem("redirectPath") || window.location.pathname;
+    sessionStorage.removeItem("redirectPath");
+    loadRouteFromURL(path);
 });
 
 window.addEventListener('message', (event) => { // Event listener pro youtube hover do iframe do namastream

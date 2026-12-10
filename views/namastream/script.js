@@ -1,5 +1,6 @@
-import translations from '/komo-works/data/translations.json' with { type: 'json' };
-import { languageState } from '/komo-works/javascript.js';
+import translations from '../../data/translations.json' with { type: 'json' };
+import { languageState } from '../../javascript.js';
+import { IMAGES_BASE_URL } from '../../image-assets.js';
 
 const lang = translations[languageState.current] || translations.en;
 
@@ -11,11 +12,7 @@ const youtube = document.querySelector('#youtube .scroll-container');
 const agenda = document.querySelector('#agenda .scroll-container');
 const twitch = document.querySelector('#twitch .scroll-container');
 
-const images = [
-    '/komo-works/images/softwares/namastream/namastream-1.jpg',
-    '/komo-works/images/softwares/namastream/namastream-2.jpg',
-    '/komo-works/images/softwares/namastream/namastream-3.jpg'
-];
+const images = [1, 2, 3].map(number => `${IMAGES_BASE_URL}softwares/namastream/namastream-${number}.jpg`);
 
 let currentImageIndex = 0;
 let streamsData = {};

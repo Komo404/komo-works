@@ -2,7 +2,7 @@
 
 This is a website for my work across software development, game development, 3D modeling and animation.
 
-**GitHub Pages:** https://komo404.github.io/komo-works/
+**Production domain:** https://komo.works/
 
 ---
 
@@ -24,10 +24,10 @@ Single-page application built with vanilla JavaScript
 Client-side routing maps URL paths to sections without page reloads. The router reads the current path on load, on navigation clicks, and on popstate (browser back/forward), then renders the appropriate section and loads its content dynamically.
 
 ```
-/komo-works/en/games // Games section
-/komo-works/en/games/Game 1 // Game detail (custom view)
-/komo-works/en/softwares/namastream // Software detail (iframe view)
-/komo-works/en/models // Models section
+/en/games // Games section
+/en/games/game1 // Game detail (custom view)
+/en/softwares/namastream // Software detail (iframe view)
+/en/models // Models section
 ```
 
 Language is part of the URL path (`en` or `pt-br`) and persists across navigation.
@@ -44,7 +44,7 @@ GitHub Pages does not support SPA routing natively. A `404.html` intercepts unre
 
 ## Local development
 
-Provide the catalog JSON files in `data/` and the media files in `images/`, then serve the site over HTTP. The deployment must supply those files separately.
+Provide the catalog JSON files in `data/`, then serve the site over HTTP. The deployment must supply the JSON files separately. Images are served by the Cloudflare Worker configured in `image-assets.js`.
 
 ## Stack
 
@@ -64,15 +64,11 @@ komo-works/
 |   |-- models.json
 |   |-- animations.json
 |   |-- translations.json
-|-- images/
-|   |-- games/
-|   |-- mods/
-|   |-- softwares/
-|   |-- models/
 |-- views/
 |   |-- namastream/
 |-- 3D-Models/
 |-- index.html
+|-- image-assets.js
 |-- style.css
 |-- javascript.js
 |-- 404.html
