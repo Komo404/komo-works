@@ -184,20 +184,153 @@ function loadModsGrid()
     });
 }
 
+let selectedSoftwareStatus = "all";
+let selectedSoftwareTech = "all";
+let selectedSoftwareSort = "default";
+
+function getSoftwareTags(stack)
+{
+    if (!stack) return [];
+
+    const tags = [];
+    stack.split(",").forEach(tag => {
+        const cleanTag = tag.trim();
+        if (cleanTag) tags.push(cleanTag);
+    });
+
+    return tags;
+}
+
+function loadSoftwareFilters()
+{
+    const lang = translations[currentLanguage];
+    const tabs = document.querySelectorAll("#softwares-filters .softwares-tab");
+    const techSelect = document.getElementById("softwares-tech-filter");
+    const sortSelect = document.getElementById("softwares-sort");
+
+    // Abas de status
+    tabs.forEach(tab => {
+        const status = tab.dataset.status;
+        const count = status === "all" ? softwaresData.length : softwaresData.filter(item => item.status === status).length;
+
+        tab.querySelector(".tab-count").textContent = count;
+
+        if (selectedSoftwareStatus === status) {
+            tab.classList.add("is-active");
+        } else {
+            tab.classList.remove("is-active");
+        }
+
+        tab.onclick = () => {
+            selectedSoftwareStatus = status;
+            loadSoftwaresGrid();
+        };
+    });
+
+    // Filtro de tecnologia
+    const techs = [];
+    softwaresData.forEach(item => {
+        getSoftwareTags(item.stack).forEach(tag => {
+            if (!techs.includes(tag)) {
+                techs.push(tag);
+            }
+        });
+    });
+
+    techSelect.innerHTML = `<option value="all">${lang.software_all}</option>`;
+
+    techs.forEach(tech => {
+        techSelect.innerHTML += `<option value="${tech}">${tech}</option>`;
+    });
+
+    techSelect.value = selectedSoftwareTech;
+    techSelect.onchange = () => {
+        selectedSoftwareTech = techSelect.value;
+        loadSoftwaresGrid();
+    };
+
+    // Ordenação
+    sortSelect.value = selectedSoftwareSort;
+    sortSelect.onchange = () => {
+        selectedSoftwareSort = sortSelect.value;
+        loadSoftwaresGrid();
+    };
+}
+
+function getFilteredSoftwares()
+{
+    const lang = translations[currentLanguage];
+
+    const filtered = softwaresData.filter(item => {
+        const matchesStatus = selectedSoftwareStatus === "all" || item.status === selectedSoftwareStatus;
+        const matchesTech = selectedSoftwareTech === "all" || getSoftwareTags(item.stack).includes(selectedSoftwareTech);
+        return matchesStatus && matchesTech;
+    });
+
+    switch (selectedSoftwareSort)
+    {
+        case "name-asc":
+            filtered.sort((a, b) => a.name.localeCompare(b.name));
+            break;
+        case "name-desc":
+            filtered.sort((a, b) => b.name.localeCompare(a.name));
+            break;
+        case "status":
+            filtered.sort((a, b) => (lang[a.status] || a.status).localeCompare(lang[b.status] || b.status));
+            break;
+    }
+
+    return filtered;
+}
+
 function loadSoftwaresGrid()
 {
+    const lang = translations[currentLanguage];
     const grid = document.getElementById("softwares-grid");
     grid.innerHTML = "";
 
-    softwaresData.forEach(element => {
+    loadSoftwareFilters();
+
+    const items = getFilteredSoftwares();
+
+    if (items.length === 0) {
+        grid.innerHTML = `
+            <div class="softwares-empty">
+                <p>${lang.software_empty}</p>
+            </div>
+        `;
+        return;
+    }
+
+    items.forEach(element => {
+        const hasImage = Number(element.imagesCount) > 0;
+        let thumbHtml = `<div class="software-thumb-empty">${lang.software_coming_soon}</div>`;
+
+        if (hasImage) {
+            thumbHtml = `<img src="${element.images.card}" alt="${element.name} Preview">`;
+        }
+
+        const descHtml = element.desc ? `<p class="software-desc">${element.desc}</p>` : "";
+
+        const tags = getSoftwareTags(element.stack);
+        let tagsHtml = "";
+        if (tags.length > 0) {
+            const tagItems = tags.map(tag => `<span class="software-tag">${tag}</span>`).join("");
+            tagsHtml = `<div class="software-tags">${tagItems}</div>`;
+        }
+
+        const statusLabel = lang[element.status] || element.status;
+
         const card = `
         <a href="softwares/${element.id}" class="card-software" data-route>
-            <img src="${element.images.card}" alt="${element.name} Preview">
-            <div class="card-software-overlay">
-                <span class="game-status">${element.status}</span>
-                <h3 class="game-title">${element.name}</h3>
+            <div class="software-thumb">${thumbHtml}</div>
+            <div class="software-info">
+                <span class="software-status">${statusLabel}</span>
+                <h4 class="software-name">${element.name}</h4>
+                ${descHtml}
+                ${tagsHtml}
             </div>
-        </a>`
+        </a>`;
 
         grid.innerHTML += card;
     });
@@ -205,8 +338,7 @@ function loadSoftwaresGrid()
 
 function loadModelsGrid()
 {
-    const modelGrids = // Objeto
-    {
+    const modelGrids = {
         "Game 1": document.querySelector('#models-game1 .models-grid'),
         Miscellaneous: document.querySelector("#models-misc .models-grid")
     }

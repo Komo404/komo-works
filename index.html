@@ -130,7 +130,70 @@
     <section id="softwares" class="page-hidden">
 
       <div class="softwares-showcase">
-        <div id="softwares-grid" class="softwares-grid"></div>
+        <div class="softwares-container">
+
+          <header class="softwares-intro">
+            <div>
+              <h2 class="softwares-page-title">Software</h2>
+              <p class="softwares-intro-text" data-i18n="software_intro">Web applications, browser extensions, etc</p>
+            </div>
+            <a href="https://github.com/komo404" target="_blank" class="softwares-ext-link">GitHub</a>
+          </header>
+
+          <div class="softwares-toolbar">
+            <div class="softwares-tabs" id="softwares-filters">
+              <button type="button" class="softwares-tab is-active" data-status="all">
+                <span data-i18n="software_all">All</span>
+                <span class="tab-count"></span>
+              </button>
+              <button type="button" class="softwares-tab" data-status="Deployed">
+                <span data-i18n="Deployed">Deployed</span>
+                <span class="tab-count"></span>
+              </button>
+              <button type="button" class="softwares-tab" data-status="In Development">
+                <span data-i18n="In Development">In Development</span>
+                <span class="tab-count"></span>
+              </button>
+            </div>
+
+            <div class="softwares-controls">
+              <label class="softwares-control">
+                <span data-i18n="software_tech">Tech</span>
+                <select id="softwares-tech-filter"></select>
+              </label>
+              <label class="softwares-control">
+                <span data-i18n="software_sort">Sort</span>
+                <select id="softwares-sort">
+                  <option value="default" data-i18n="software_sort_default">Default</option>
+                  <option value="name-asc" data-i18n="software_sort_name_asc">Name (A-Z)</option>
+                  <option value="name-desc" data-i18n="software_sort_name_desc">Name (Z-A)</option>
+                  <option value="status" data-i18n="software_sort_status">Status</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div id="softwares-grid" class="softwares-grid"></div>
+
+          <section class="softwares-focus">
+            <h3 class="softwares-section-title" data-i18n="software_focus">Focus</h3>
+            <div class="softwares-focus-grid">
+              <div class="softwares-focus-item">
+                <h4 data-i18n="software_focus_1_title">Applications</h4>
+                <p data-i18n="software_focus_1_text">Programs and extensions I build for everyday use.</p>
+              </div>
+              <div class="softwares-focus-item">
+                <h4 data-i18n="software_focus_2_title">Web &amp; APIs</h4>
+                <p data-i18n="software_focus_2_text">Web interfaces connected to external APIs and services.</p>
+              </div>
+              <div class="softwares-focus-item">
+                <h4 data-i18n="software_focus_3_title">Tools</h4>
+                <p data-i18n="software_focus_3_text">Small utilities made to solve specific problems.</p>
+              </div>
+            </div>
+          </section>
+
+        </div>
       </div>
 
     </section>
