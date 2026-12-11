@@ -1,18 +1,24 @@
 
 name: Build Data
 
-on: [push, workflow_dispatch]
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
 
 permissions:
   contents: read
   pages: write
   id-token: write
 
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
 jobs:
   build:
-    name: Build Data 
+    name: Build Data
     runs-on: ubuntu-latest
-
     environment: github-pages
 
     steps:
@@ -44,6 +50,15 @@ jobs:
         with:
           path: '.'
 
+  deploy:
+    name: Deploy Pages
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
       - name: Deploy Pages
         id: deployment
         uses: actions/deploy-pages@v5
